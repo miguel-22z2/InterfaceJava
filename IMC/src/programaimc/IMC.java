@@ -3,73 +3,68 @@ package programaimc;
 import javax.swing.JOptionPane;
 
 public class IMC {
-	public static void main(String[] args) {
-		boolean fimPrograma = true;
+    public static void main(String[] args) {
+        // Inicializamos como true para o loop começar
+        boolean continuar = true;
 
-		while (fimPrograma == true) {
-			String opçao = JOptionPane.showInputDialog(null, "Digite sua opção: 1 (Calcular IMC), 2 (Sair do Programa)",
-					"Programa", JOptionPane.INFORMATION_MESSAGE);
-			int escolha = Integer.parseInt(opçao);
+        while (continuar) {
+            try {
+                String opcao = JOptionPane.showInputDialog(null, 
+                    "Escolha uma opção:\n1 - Calcular IMC\n2 - Sair",
+                    "Calculadora de IMC", JOptionPane.QUESTION_MESSAGE);
 
-			if (escolha >= 3) {
-				JOptionPane.showMessageDialog(null, "Opção inválida, tente novamente.", "Programa",
-						JOptionPane.WARNING_MESSAGE, null);
-				fimPrograma = true;
-			}
+                // Se o usuário clicar em cancelar ou fechar a janela
+                if (opcao == null) {
+                    break; 
+                }
 
-			if (escolha == 2) {
-				JOptionPane.showMessageDialog(null, "Programa finalizado.", "Programa", JOptionPane.WARNING_MESSAGE,
-						null);
-				fimPrograma = false;
-			}
+                int escolha = Integer.parseInt(opcao);
 
-			if (escolha == 1) {
-				String peso = JOptionPane.showInputDialog(null, "Qual seu peso?", "Programa",
-						JOptionPane.QUESTION_MESSAGE);
-				float pesoString = Float.parseFloat(peso);
-				String altura = JOptionPane.showInputDialog(null, "Qual sua altura?", "Programa",
-						JOptionPane.QUESTION_MESSAGE);
-				float alturaString = Float.parseFloat(altura);
-				float calculoImc = pesoString / (alturaString * alturaString);
+                if (escolha == 1) {
+                    // Entrada de dados
+                    String strPeso = JOptionPane.showInputDialog("Digite seu peso (ex: 70.5):");
+                    String strAltura = JOptionPane.showInputDialog("Digite sua altura (ex: 1.75):");
 
-				if (calculoImc < 18.5) {
-					JOptionPane.showMessageDialog(null, "Seu IMC é " + calculoImc + " e você está ABAIXO DO PESO.",
-							"Programa", JOptionPane.INFORMATION_MESSAGE, null);
-					fimPrograma = true;
+                    float peso = Float.parseFloat(strPeso);
+                    float altura = Float.parseFloat(strAltura);
 
-				} else if (calculoImc >= 18.5 && calculoImc <= 24.9) {
-					JOptionPane.showMessageDialog(null, "Seu IMC é " + calculoImc + " e você está com PESO NORMAL.",
-							"Programa", JOptionPane.INFORMATION_MESSAGE, null);
-					fimPrograma = true;
+                    // Cálculo do IMC
+                    float resultadoImc = peso / (altura * altura);
+                    
+                    // Formata para 2 casas decimais
+                    String imcFormatado = String.format("%.2f", resultadoImc);
+                    String classificacao = "";
 
-				} else if (calculoImc >= 25.0 && calculoImc <= 29.9) {
-					JOptionPane.showMessageDialog(null, "Seu IMC é " + calculoImc + " e você está com SOBRE PESO.",
-							"Programa", JOptionPane.INFORMATION_MESSAGE, null);
-					fimPrograma = true;
+                    // Lógica de classificação
+                    if (resultadoImc < 18.5) {
+                        classificacao = "ABAIXO DO PESO";
+                    } else if (resultadoImc <= 24.9) {
+                        classificacao = "PESO NORMAL";
+                    } else if (resultadoImc <= 29.9) {
+                        classificacao = "SOBREPESO";
+                    } else if (resultadoImc <= 34.9) {
+                        classificacao = "OBESIDADE GRAU 1";
+                    } else if (resultadoImc <= 39.9) {
+                        classificacao = "OBESIDADE GRAU 2";
+                    } else {
+                        classificacao = "OBESIDADE GRAU 3";
+                    }
 
-				} else if (calculoImc >= 30.0 && calculoImc <= 34.9) {
-					JOptionPane.showMessageDialog(null,
-							"Seu IMC é " + calculoImc + " e você está com OBESIDADE GRAU 1.", "Programa",
-							JOptionPane.INFORMATION_MESSAGE, null);
-					fimPrograma = true;
+                    JOptionPane.showMessageDialog(null, 
+                        "Seu IMC é: " + imcFormatado + "\nClassificação: " + classificacao,
+                        "Resultado", JOptionPane.INFORMATION_MESSAGE);
 
-				} else if (calculoImc >= 35.0 && calculoImc <= 39.9) {
-					JOptionPane.showMessageDialog(null,
-							"Seu IMC é " + calculoImc + " e você está com OBESIDADE GRAU 2.", "Programa",
-							JOptionPane.INFORMATION_MESSAGE, null);
-					fimPrograma = true;
+                } else if (escolha == 2) {
+                    JOptionPane.showMessageDialog(null, "Programa finalizado.", "Sair", JOptionPane.INFORMATION_MESSAGE);
+                    continuar = false;
+                } else {
+                    JOptionPane.showMessageDialog(null, "Opção inválida! Digite 1 ou 2.", "Erro", JOptionPane.ERROR_MESSAGE);
+                }
 
-				} else if (calculoImc >= 40.0) {
-					JOptionPane.showMessageDialog(null,
-							"Seu IMC é " + calculoImc + " e você está com OBESIDADE GRAU 3.", "Programa",
-							JOptionPane.INFORMATION_MESSAGE, null);
-					fimPrograma = true;
-
-				}
-
-			}
-
-		}
-
-	}
+            } catch (NumberFormatException e) {
+                // Caso o usuário digite letras ou deixe vazio
+                JOptionPane.showMessageDialog(null, "Por favor, insira apenas números válidos.", "Erro de Entrada", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
 }
